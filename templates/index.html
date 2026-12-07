@@ -9,13 +9,13 @@
 <body>
 
     <h1>My Task Manager</h1>
-
-    <input type="text" id="task" placeholder="Enter your task">
-
-    <button id="addBtn">Add Task</button>
+    <form id="taskForm">
+            <input type="text" id="task" placeholder="Enter your task">
+            <button id="addBtn" type="submit">Add Task</button>
+    </form>
 
     <div id="taskList">
-        
+
     </div>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
