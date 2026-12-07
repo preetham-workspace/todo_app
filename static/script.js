@@ -12,7 +12,7 @@ form.addEventListener('submit', async function(event) {
                 method:'POST', 
                 headers: {'Content-Type': 'application/json'}, 
                 body: JSON.stringify({task: task})
-            }
+            }     
         );
         const result = await response.json();
         console.log(result);

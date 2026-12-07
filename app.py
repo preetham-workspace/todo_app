@@ -21,6 +21,6 @@ def get_data():
     tasks.append(task)
     print(tasks)
     return jsonify({'success': True, 'message': 'Task received successfully', 'tasks': tasks})
-
+    
 if __name__ == '__main__':
     app.run(debug=True)

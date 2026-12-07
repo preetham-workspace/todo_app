@@ -15,7 +15,9 @@
     </form>
 
     <div id="taskList">
-
+        {% for task in tasks %}
+            <li>{{ task }}</li>
+        {% endfor %}
     </div>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
