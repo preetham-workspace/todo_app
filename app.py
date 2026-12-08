@@ -44,6 +44,14 @@ def delete_task(task_id):
     tasks = [convert_id(task) for task in tasks]
     return jsonify({'success': True, 'message': 'Task deleted successfully', 'tasks': tasks})
 
+@app.route('/edit_task_in_db/<task_id>', methods=['PUT'])
+def edit_task(task_id):
+    data = request.get_json()
+    task = data.get('task')
+    tasks_collection.update_one({'_id': ObjectId(task_id)}, {'$set': {'task': task}})
+    tasks = list(tasks_collection.find())
+    tasks = [convert_id(task) for task in tasks]
+    return jsonify({'success': True, 'message': 'Task updated successfully', 'tasks': tasks})
 
 
 def convert_id(task):

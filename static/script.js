@@ -1,7 +1,7 @@
 const input = document.getElementById('task');
 const form = document.getElementById('taskForm');
 const taskList =document.getElementById("taskList");
-
+const editModal = document.getElementById('editModal');
 
 form.addEventListener('submit', async function(event) {
     if (input.value.trim() !== '') {
@@ -36,7 +36,11 @@ taskList.addEventListener('click', async function(event) {
         console.log(result);
         taskItem.remove();
     }
-});
+    else if (event.target.classList.contains('editBtn')) {
+        const taskItem = event.target.closest('.taskItem');
+}}
+);
+
 
 function addTaskToList(tasks) {
     taskList.innerHTML = '';
