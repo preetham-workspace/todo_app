@@ -38,6 +38,7 @@ taskList.addEventListener('click', async function(event) {
     }
     else if (event.target.classList.contains('editBtn')) {
         const taskItem = event.target.closest('.taskItem');
+        const taskId = taskItem.dataset.id;
 }}
 );
 
