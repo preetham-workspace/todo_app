@@ -1,11 +1,21 @@
 from flask import Flask, jsonify, request , render_template
+import pymongo
+
+client=pymongo.MongoClient("mongodb://localhost:27017/")
+
+db=client["task_data"]
+
+tasks_collection=db["tasks"]
+
+
 
 app = Flask(__name__)
 
-tasks = []
+tasks = list(tasks_collection.find())
 
 @app.route('/', methods=['GET'])
 def home():
+    tasks = list(tasks_collection.find())
     return render_template('index.html', tasks=tasks)
  
 
@@ -13,14 +23,19 @@ def home():
 def about():
     return render_template('about.html')
 
-
 @app.route('/task_data', methods=['POST'])
 def get_data():
     data = request.get_json()
     task=data.get('task')
-    tasks.append(task)
-    print(tasks)
+    tasks_collection.insert_one({'task': task})
+    tasks=list(tasks_collection.find())
+    tasks = [convert_id(task) for task in tasks]
     return jsonify({'success': True, 'message': 'Task received successfully', 'tasks': tasks})
-    
+
+def convert_id(task):
+    task['_id'] = str(task['_id'])
+    return task
+
+
 if __name__ == '__main__':
     app.run(debug=True)

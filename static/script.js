@@ -30,7 +30,7 @@ function addTaskToList(tasks) {
     taskList.innerHTML = '';
     for (const task of tasks) {
         const li = document.createElement('li');
-        li.textContent = task;
+        li.textContent = task.task;
         taskList.appendChild(li);
     }
 }
