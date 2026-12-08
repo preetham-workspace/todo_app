@@ -16,7 +16,17 @@
 
     <div id="taskList">
         {% for task in tasks %}
-            <li>{{ task.task }}</li>
+
+            <div class="taskItem" data-id="{{ task._id }}">
+                <div class="taskContent">
+                    <input type="checkbox" id="taskInput">
+                    <label for="taskInput"> {{ task.task }} </label>
+                </div>
+                <div class="taskActions">
+                    <button class="editBtn">Edit</button>
+                    <button class="deleteBtn">Delete</button>
+                </div>
+            </div>
         {% endfor %}
     </div>
 

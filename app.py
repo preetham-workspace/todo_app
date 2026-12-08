@@ -1,12 +1,12 @@
 from flask import Flask, jsonify, request , render_template
 import pymongo
+from bson import ObjectId
 
 client=pymongo.MongoClient("mongodb://localhost:27017/")
 
-db=client["task_data"]
+db=client["task_database"]
 
 tasks_collection=db["tasks"]
-
 
 
 app = Flask(__name__)
@@ -23,14 +23,28 @@ def home():
 def about():
     return render_template('about.html')
 
-@app.route('/task_data', methods=['POST'])
-def get_data():
-    data = request.get_json()
-    task=data.get('task')
-    tasks_collection.insert_one({'task': task})
-    tasks=list(tasks_collection.find())
+@app.route('/add_task_to_db', methods=['POST', 'GET'])
+def add_data():
+    if request.method == 'POST':
+        data = request.get_json()
+        task=data.get('task')
+        tasks_collection.insert_one({'task': task, 'completed': False})
+        tasks=list(tasks_collection.find())
+        tasks = [convert_id(task) for task in tasks]
+        return jsonify({'success': True, 'message': 'Task received successfully', 'tasks': tasks})
+    else:
+        tasks = list(tasks_collection.find())
+        tasks = [convert_id(task) for task in tasks]
+        return jsonify({'success': True, 'tasks': tasks})
+
+@app.route('/delete_task_from_db/<task_id>', methods=['DELETE'])
+def delete_task(task_id):
+    tasks_collection.delete_one({'_id': ObjectId(task_id)})
+    tasks = list(tasks_collection.find())
     tasks = [convert_id(task) for task in tasks]
-    return jsonify({'success': True, 'message': 'Task received successfully', 'tasks': tasks})
+    return jsonify({'success': True, 'message': 'Task deleted successfully', 'tasks': tasks})
+
+
 
 def convert_id(task):
     task['_id'] = str(task['_id'])

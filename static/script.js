@@ -7,7 +7,7 @@ form.addEventListener('submit', async function(event) {
     if (input.value.trim() !== '') {
         event.preventDefault();
         const task = input.value.trim();
-        const response = await fetch('/task_data',
+        const response = await fetch('/add_task_to_db',
             {
                 method:'POST', 
                 headers: {'Content-Type': 'application/json'}, 
@@ -25,12 +25,51 @@ form.addEventListener('submit', async function(event) {
     }
 });
 
+taskList.addEventListener('click', async function(event) {
+    if (event.target.classList.contains('deleteBtn')) {
+        const taskItem = event.target.closest('.taskItem');
+        const taskId = taskItem.dataset.id;
+        const response = await fetch(`/delete_task_from_db/${taskId}`, {
+            method: 'DELETE'
+        });
+        const result = await response.json();
+        console.log(result);
+        taskItem.remove();
+    }
+});
 
 function addTaskToList(tasks) {
     taskList.innerHTML = '';
     for (const task of tasks) {
-        const li = document.createElement('li');
-        li.textContent = task.task;
-        taskList.appendChild(li);
+        const taskItem = document.createElement('div');
+        taskItem.className = 'taskItem';
+        taskItem.dataset.id = task._id;
+
+        const taskContent = document.createElement('label');
+        taskContent.className = 'taskContent';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+
+        const taskName = document.createElement('span');
+        taskName.textContent = task.task;
+
+        const taskActions = document.createElement('div');
+        taskActions.className = 'taskActions';
+
+        const editButton = document.createElement('button');
+        editButton.className = 'editBtn';
+        editButton.type = 'button';
+        editButton.textContent = 'Edit';
+
+        const deleteButton = document.createElement('button');
+        deleteButton.className = 'deleteBtn';
+        deleteButton.type = 'button';
+        deleteButton.textContent = 'Delete';
+
+        taskContent.append(checkbox, taskName);
+        taskActions.append(editButton, deleteButton);
+        taskItem.append(taskContent, taskActions);
+        taskList.appendChild(taskItem);
     }
 }
