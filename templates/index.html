@@ -19,7 +19,7 @@
 
                 <div class="taskItem" data-id="{{ task._id }}">
                     <div class="taskContent">
-                        <input type="checkbox" id="taskInput">
+                        <input type="checkbox" id="taskInput" {% if task.completed %} checked {% endif %}>
                         <label for="taskInput"> {{ task.task }} </label>
                     </div>
                     <div class="taskActions">
@@ -34,7 +34,7 @@
             <div class="modal-content">
                 <span class="close">&times;</span>
                 <h2>Edit Task</h2>
-                <input type="text" id="editTaskInput" placeholder="Enter new task">
+                <input type="text" id="editTaskInput" placeholder="Enter new task" >
                 <button id="saveEditBtn">Save</button>
             </div>
 

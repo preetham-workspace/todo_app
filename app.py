@@ -53,6 +53,20 @@ def edit_task(task_id):
     tasks = [convert_id(task) for task in tasks]
     return jsonify({'success': True, 'message': 'Task updated successfully', 'tasks': tasks})
 
+@app.route('/toggle_task_completion/<task_id>', methods=['PUT'])
+def toggle_task_completion(task_id):
+    task = tasks_collection.find_one({'_id': ObjectId(task_id)})
+    if task:
+        new_status = not task['completed']
+        tasks_collection.update_one({'_id': ObjectId(task_id)}, {'$set': {'completed': new_status}})
+        tasks = list(tasks_collection.find())
+        tasks = [convert_id(task) for task in tasks]
+        return jsonify({'success': True, 'message': 'Task completion status toggled successfully', 'tasks': tasks})
+    else:
+        return jsonify({'success': False, 'message': 'Task not found'}), 404
+
+
+
 
 def convert_id(task):
     task['_id'] = str(task['_id'])

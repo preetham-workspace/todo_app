@@ -39,8 +39,34 @@ taskList.addEventListener('click', async function(event) {
     else if (event.target.classList.contains('editBtn')) {
         const taskItem = event.target.closest('.taskItem');
         const taskId = taskItem.dataset.id;
-}}
-);
+        const taskContent = taskItem.querySelector('.taskContent');
+        const newTask = prompt('Edit task:', taskContent.textContent);
+        if (newTask !== null) {
+            const response = await fetch(`/edit_task_in_db/${taskId}`, {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({task: newTask})
+            });
+            const result = await response.json();
+            console.log(result);
+            taskItem.querySelector('.taskContent').textContent = newTask;
+            addTaskToList(result.tasks);
+        }
+    }
+    else if (event.target.type === 'checkbox') {
+        const taskItem = event.target.closest('.taskItem');
+        const taskId = taskItem.dataset.id;
+        const isChecked = event.target.checked;
+        const response = await fetch(`/toggle_task_completion/${taskId}`, {
+            method: 'PUT',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({completed: isChecked})
+        });
+        const result = await response.json();
+        console.log(result);
+        addTaskToList(result.tasks);
+    }
+});
 
 
 function addTaskToList(tasks) {
@@ -55,6 +81,7 @@ function addTaskToList(tasks) {
 
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
+        checkbox.checked = task.completed;
 
         const taskName = document.createElement('span');
         taskName.textContent = task.task;
